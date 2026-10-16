@@ -1,0 +1,175 @@
+/*
+Theme Name: Child Theme
+Version: 1.0
+Description: Child theme stylesheet: the hero background rule, the video facade layout, the self-hosted @font-face rules and the inline-SVG icon masks.
+template: bb-theme
+*/
+
+/* The overrides below are grouped by the optimisation they belong to. */ 
+
+/* ---------------------------------------------------------------------------
+   Hero poster (added 11 Oct 2026).
+   The hero row below uses a page builder background video. Its fallback
+   image is applied by the module JavaScript at around 7s, which is what
+   delays mobile LCP. Painting the same banner from CSS puts it in the
+   served stylesheet, so it is discovered and painted with the first render.
+   The video keeps playing, above this layer.
+   Delete this block to revert.
+   --------------------------------------------------------------------------- */
+.fl-node-5f95640195f57 > .fl-row-content-wrap {
+  background-image: url(/wp-content/uploads/2026/10/Banner-Magician-Sydney-Jackson-Aces-in-Kings-Cross-01-1920.avif);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+
+/* --- Video facade: poster + play button instead of four eager YouTube players ---
+   Added by ja-performance.php (lazy-videos.js). The video module plugin's own
+   iframe is removed and replaced with a poster plus a click-to-play button, so
+   no player downloads on page load. */
+.uabb-video__play { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.uabb-video__play > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.uabb-video__play > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ja-video-play { position: absolute; inset: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: rgba(0,0,0,.1); cursor: pointer; }
+.ja-video-play:hover { background: rgba(0,0,0,.2); }
+.ja-video-play:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+.ja-video-play svg { width: 68px; height: 48px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.45)); transition: transform .15s ease; }
+.ja-video-play:hover svg { transform: scale(1.08); }
+
+/* --- Self-hosted fonts. ---------------------------------------------------
+   Replaces the fonts.googleapis.com stylesheet, which was 915 ms of render
+   blocking plus a connection to two third-party origins. These files are the
+   latin subset of the same families and the same weights the site actually
+   applies, served from our own origin and cached for 60 days.
+   Raleway is a variable font, so one file covers 300 to 700.
+   Kanit has no variable latin build here, so three static weights.
+   Do not also load the Google Fonts stylesheet: ja-performance.php dequeues it
+   (option ja_perf_fonts_local). */
+
+
+@font-face {
+  font-family: 'Kanit';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/wp-content/uploads/2026/10/kanit-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Kanit';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/wp-content/uploads/2026/10/kanit-500.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Kanit';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/wp-content/uploads/2026/10/kanit-600.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/wp-content/uploads/2026/10/raleway-300-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+/* --- Icon glyphs: the icons this site draws, as masked inline SVG. Replaces
+   the 77 KB icon font file and its 455 ms blocking stylesheet (see
+   ja-performance.php, ja_perf_icon_swap).
+   Each glyph carries its own --ja-icon, so the SVG path appears once
+   rather than twice for the -webkit- prefix.
+   Icons: Font Awesome Free 5.15.4, CC BY 4.0, fontawesome.com/license. */
+.fa-home::before,
+.fa-pause::before,
+.fa-play::before,
+.fa-volume-off::before,
+.fa-volume-up::before,
+.fa-times::before,
+.fa-plus::before,
+.fa-minus::before,
+.fa-search::before,
+.fa-phone::before,
+.fa-map::before,
+.fa-envelope::before,
+.fa-long-arrow-alt-right::before,
+.fa-angle-left::before,
+.fa-angle-right::before,
+.fa-facebook::before,
+.fa-instagram::before,
+.fa-youtube::before,
+.fa-twitter::before,
+.fa-tiktok::before,
+.fa-linkedin::before,
+.fa-linkedin-in::before {
+  content: "";
+  display: inline-block;
+  vertical-align: -0.125em;
+  background-color: currentColor;
+  -webkit-mask: var(--ja-icon) no-repeat center / contain;
+  mask: var(--ja-icon) no-repeat center / contain;
+}
+i.fa-home::before, .fl-icon i.fa-home::before, .fa-home::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20576%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M280.37%20148.26L96%20300.11V464a16%2016%200%200%200%2016%2016l112.06-.29a16%2016%200%200%200%2015.92-16V368a16%2016%200%200%201%2016-16h64a16%2016%200%200%201%2016%2016v95.64a16%2016%200%200%200%2016%2016.05L464%20480a16%2016%200%200%200%2016-16V300L295.67%20148.26a12.19%2012.19%200%200%200-15.3%200zM571.6%20251.47L488%20182.56V44.05a12%2012%200%200%200-12-12h-56a12%2012%200%200%200-12%2012v72.61L318.47%2043a48%2048%200%200%200-61%200L4.34%20251.47a12%2012%200%200%200-1.6%2016.9l25.5%2031A12%2012%200%200%200%2045.15%20301l235.22-193.74a12.19%2012.19%200%200%201%2015.3%200L530.9%20301a12%2012%200%200%200%2016.9-1.6l25.5-31a12%2012%200%200%200-1.7-16.93z'/%3E%3C/svg%3E"); width: 1.125em; height: 1em; }
+i.fa-pause::before, .fl-icon i.fa-pause::before, .fa-pause::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20448%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M144%20479H48c-26.5%200-48-21.5-48-48V79c0-26.5%2021.5-48%2048-48h96c26.5%200%2048%2021.5%2048%2048v352c0%2026.5-21.5%2048-48%2048zm304-48V79c0-26.5-21.5-48-48-48h-96c-26.5%200-48%2021.5-48%2048v352c0%2026.5%2021.5%2048%2048%2048h96c26.5%200%2048-21.5%2048-48z'/%3E%3C/svg%3E"); width: 0.875em; height: 1em; }
+i.fa-play::before, .fl-icon i.fa-play::before, .fa-play::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20448%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M424.4%20214.7L72.4%206.6C43.8-10.3%200%206.1%200%2047.9V464c0%2037.5%2040.7%2060.1%2072.4%2041.3l352-208c31.4-18.5%2031.5-64.1%200-82.6z'/%3E%3C/svg%3E"); width: 0.875em; height: 1em; }
+i.fa-volume-off::before, .fl-icon i.fa-volume-off::before, .fa-volume-off::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20256%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M215%2071l-89%2089H24a24%2024%200%200%200-24%2024v144a24%2024%200%200%200%2024%2024h102.06L215%20441c15%2015%2041%204.47%2041-17V88c0-21.47-26-32-41-17z'/%3E%3C/svg%3E"); width: 0.500em; height: 1em; }
+i.fa-volume-up::before, .fl-icon i.fa-volume-up::before, .fa-volume-up::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20576%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M215.03%2071.05L126.06%20160H24c-13.26%200-24%2010.74-24%2024v144c0%2013.25%2010.74%2024%2024%2024h102.06l88.97%2088.95c15.03%2015.03%2040.97%204.47%2040.97-16.97V88.02c0-21.46-25.96-31.98-40.97-16.97zm233.32-51.08c-11.17-7.33-26.18-4.24-33.51%206.95-7.34%2011.17-4.22%2026.18%206.95%2033.51%2066.27%2043.49%20105.82%20116.6%20105.82%20195.58%200%2078.98-39.55%20152.09-105.82%20195.58-11.17%207.32-14.29%2022.34-6.95%2033.5%207.04%2010.71%2021.93%2014.56%2033.51%206.95C528.27%20439.58%20576%20351.33%20576%20256S528.27%2072.43%20448.35%2019.97zM480%20256c0-63.53-32.06-121.94-85.77-156.24-11.19-7.14-26.03-3.82-33.12%207.46s-3.78%2026.21%207.41%2033.36C408.27%20165.97%20432%20209.11%20432%20256s-23.73%2090.03-63.48%20115.42c-11.19%207.14-14.5%2022.07-7.41%2033.36%206.51%2010.36%2021.12%2015.14%2033.12%207.46C447.94%20377.94%20480%20319.54%20480%20256zm-141.77-76.87c-11.58-6.33-26.19-2.16-32.61%209.45-6.39%2011.61-2.16%2026.2%209.45%2032.61C327.98%20228.28%20336%20241.63%20336%20256c0%2014.38-8.02%2027.72-20.92%2034.81-11.61%206.41-15.84%2021-9.45%2032.61%206.43%2011.66%2021.05%2015.8%2032.61%209.45%2028.23-15.55%2045.77-45%2045.77-76.88s-17.54-61.32-45.78-76.86z'/%3E%3C/svg%3E"); width: 1.125em; height: 1em; }
+i.fa-times::before, .fl-icon i.fa-times::before, .fa-times::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20352%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M242.72%20256l100.07-100.07c12.28-12.28%2012.28-32.19%200-44.48l-22.24-22.24c-12.28-12.28-32.19-12.28-44.48%200L176%20189.28%2075.93%2089.21c-12.28-12.28-32.19-12.28-44.48%200L9.21%20111.45c-12.28%2012.28-12.28%2032.19%200%2044.48L109.28%20256%209.21%20356.07c-12.28%2012.28-12.28%2032.19%200%2044.48l22.24%2022.24c12.28%2012.28%2032.2%2012.28%2044.48%200L176%20322.72l100.07%20100.07c12.28%2012.28%2032.2%2012.28%2044.48%200l22.24-22.24c12.28-12.28%2012.28-32.19%200-44.48L242.72%20256z'/%3E%3C/svg%3E"); width: 0.688em; height: 1em; }
+i.fa-plus::before, .fl-icon i.fa-plus::before, .fa-plus::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20448%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M416%20208H272V64c0-17.67-14.33-32-32-32h-32c-17.67%200-32%2014.33-32%2032v144H32c-17.67%200-32%2014.33-32%2032v32c0%2017.67%2014.33%2032%2032%2032h144v144c0%2017.67%2014.33%2032%2032%2032h32c17.67%200%2032-14.33%2032-32V304h144c17.67%200%2032-14.33%2032-32v-32c0-17.67-14.33-32-32-32z'/%3E%3C/svg%3E"); width: 0.875em; height: 1em; }
+i.fa-minus::before, .fl-icon i.fa-minus::before, .fa-minus::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20448%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M416%20208H32c-17.67%200-32%2014.33-32%2032v32c0%2017.67%2014.33%2032%2032%2032h384c17.67%200%2032-14.33%2032-32v-32c0-17.67-14.33-32-32-32z'/%3E%3C/svg%3E"); width: 0.875em; height: 1em; }
+i.fa-search::before, .fl-icon i.fa-search::before, .fa-search::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20512%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M505%20442.7L405.3%20343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3%2044-79.7%2044-128C416%2093.1%20322.9%200%20208%200S0%2093.1%200%20208s93.1%20208%20208%20208c48.3%200%2092.7-16.4%20128-44v16.3c0%206.4%202.5%2012.5%207%2017l99.7%2099.7c9.4%209.4%2024.6%209.4%2033.9%200l28.3-28.3c9.4-9.4%209.4-24.6.1-34zM208%20336c-70.7%200-128-57.2-128-128%200-70.7%2057.2-128%20128-128%2070.7%200%20128%2057.2%20128%20128%200%2070.7-57.2%20128-128%20128z'/%3E%3C/svg%3E"); width: 1.000em; height: 1em; }
+i.fa-phone::before, .fl-icon i.fa-phone::before, .fa-phone::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20512%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M493.4%2024.6l-104-24c-11.3-2.6-22.9%203.3-27.5%2013.9l-48%20112c-4.2%209.8-1.4%2021.3%206.9%2028l60.6%2049.6c-36%2076.7-98.9%20140.5-177.2%20177.2l-49.6-60.6c-6.8-8.3-18.2-11.1-28-6.9l-112%2048C3.9%20366.5-2%20378.1.6%20389.4l24%20104C27.1%20504.2%2036.7%20512%2048%20512c256.1%200%20464-207.5%20464-464%200-11.2-7.7-20.9-18.6-23.4z'/%3E%3C/svg%3E"); width: 1.000em; height: 1em; }
+i.fa-map::before, .fl-icon i.fa-map::before, .fa-map::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20576%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M560.02%2032c-1.96%200-3.98.37-5.96%201.16L384.01%2096H384L212%2035.28A64.252%2064.252%200%200%200%20191.76%2032c-6.69%200-13.37%201.05-19.81%203.14L20.12%2087.95A32.006%2032.006%200%200%200%200%20117.66v346.32C0%20473.17%207.53%20480%2015.99%20480c1.96%200%203.97-.37%205.96-1.16L192%20416l172%2060.71a63.98%2063.98%200%200%200%2040.05.15l151.83-52.81A31.996%2031.996%200%200%200%20576%20394.34V48.02c0-9.19-7.53-16.02-15.98-16.02zM224%2090.42l128%2045.19v285.97l-128-45.19V90.42zM48%20418.05V129.07l128-44.53v286.2l-.64.23L48%20418.05zm480-35.13l-128%2044.53V141.26l.64-.24L528%2093.95v288.97z'/%3E%3C/svg%3E"); width: 1.125em; height: 1em; }
+i.fa-envelope::before, .fl-icon i.fa-envelope::before, .fa-envelope::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20512%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M464%2064H48C21.49%2064%200%2085.49%200%20112v288c0%2026.51%2021.49%2048%2048%2048h416c26.51%200%2048-21.49%2048-48V112c0-26.51-21.49-48-48-48zm0%2048v40.805c-22.422%2018.259-58.168%2046.651-134.587%20106.49-16.841%2013.247-50.201%2045.072-73.413%2044.701-23.208.375-56.579-31.459-73.413-44.701C106.18%20199.465%2070.425%20171.067%2048%20152.805V112h416zM48%20400V214.398c22.914%2018.251%2055.409%2043.862%20104.938%2082.646%2021.857%2017.205%2060.134%2055.186%20103.062%2054.955%2042.717.231%2080.509-37.199%20103.053-54.947%2049.528-38.783%2082.032-64.401%20104.947-82.653V400H48z'/%3E%3C/svg%3E"); width: 1.000em; height: 1em; }
+i.fa-long-arrow-alt-right::before, .fl-icon i.fa-long-arrow-alt-right::before, .fa-long-arrow-alt-right::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20448%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M313.941%20216H12c-6.627%200-12%205.373-12%2012v56c0%206.627%205.373%2012%2012%2012h301.941v46.059c0%2021.382%2025.851%2032.09%2040.971%2016.971l86.059-86.059c9.373-9.373%209.373-24.569%200-33.941l-86.059-86.059c-15.119-15.119-40.971-4.411-40.971%2016.971V216z'/%3E%3C/svg%3E"); width: 0.875em; height: 1em; }
+i.fa-angle-left::before, .fl-icon i.fa-angle-left::before, .fa-angle-left::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20256%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M31.7%20239l136-136c9.4-9.4%2024.6-9.4%2033.9%200l22.6%2022.6c9.4%209.4%209.4%2024.6%200%2033.9L127.9%20256l96.4%2096.4c9.4%209.4%209.4%2024.6%200%2033.9L201.7%20409c-9.4%209.4-24.6%209.4-33.9%200l-136-136c-9.5-9.4-9.5-24.6-.1-34z'/%3E%3C/svg%3E"); width: 0.500em; height: 1em; }
+i.fa-angle-right::before, .fl-icon i.fa-angle-right::before, .fa-angle-right::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20256%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M224.3%20273l-136%20136c-9.4%209.4-24.6%209.4-33.9%200l-22.6-22.6c-9.4-9.4-9.4-24.6%200-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6%200-33.9L54.3%20103c9.4-9.4%2024.6-9.4%2033.9%200l136%20136c9.5%209.4%209.5%2024.6.1%2034z'/%3E%3C/svg%3E"); width: 0.500em; height: 1em; }
+i.fa-facebook::before, .fl-icon i.fa-facebook::before, .fa-facebook::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20512%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M504%20256C504%20119%20393%208%20256%208S8%20119%208%20256c0%20123.78%2090.69%20226.38%20209.25%20245V327.69h-63V256h63v-54.64c0-62.15%2037-96.48%2093.67-96.48%2027.14%200%2055.52%204.84%2055.52%204.84v61h-31.28c-30.8%200-40.41%2019.12-40.41%2038.73V256h68.78l-11%2071.69h-57.78V501C413.31%20482.38%20504%20379.78%20504%20256z'/%3E%3C/svg%3E"); width: 1.000em; height: 1em; }
+i.fa-instagram::before, .fl-icon i.fa-instagram::before, .fa-instagram::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20448%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M224.1%20141c-63.6%200-114.9%2051.3-114.9%20114.9s51.3%20114.9%20114.9%20114.9S339%20319.5%20339%20255.9%20287.7%20141%20224.1%20141zm0%20189.6c-41.1%200-74.7-33.5-74.7-74.7s33.5-74.7%2074.7-74.7%2074.7%2033.5%2074.7%2074.7-33.6%2074.7-74.7%2074.7zm146.4-194.3c0%2014.9-12%2026.8-26.8%2026.8-14.9%200-26.8-12-26.8-26.8s12-26.8%2026.8-26.8%2026.8%2012%2026.8%2026.8zm76.1%2027.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9%200-35.8%201.7-67.6%209.9-93.9%2036.1s-34.4%2058-36.2%2093.9c-2.1%2037-2.1%20147.9%200%20184.9%201.7%2035.9%209.9%2067.7%2036.2%2093.9s58%2034.4%2093.9%2036.2c37%202.1%20147.9%202.1%20184.9%200%2035.9-1.7%2067.7-9.9%2093.9-36.2%2026.2-26.2%2034.4-58%2036.2-93.9%202.1-37%202.1-147.8%200-184.8zM398.8%20388c-7.8%2019.6-22.9%2034.7-42.6%2042.6-29.5%2011.7-99.5%209-132.1%209s-102.7%202.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7%209-132.1c7.8-19.6%2022.9-34.7%2042.6-42.6%2029.5-11.7%2099.5-9%20132.1-9s102.7-2.6%20132.1%209c19.6%207.8%2034.7%2022.9%2042.6%2042.6%2011.7%2029.5%209%2099.5%209%20132.1s2.7%20102.7-9%20132.1z'/%3E%3C/svg%3E"); width: 0.875em; height: 1em; }
+i.fa-youtube::before, .fl-icon i.fa-youtube::before, .fa-youtube::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20576%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M549.655%20124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781%2064%20288%2064%20288%2064S117.22%2064%2074.629%2075.486c-23.497%206.322-42.003%2024.947-48.284%2048.597-11.412%2042.867-11.412%20132.305-11.412%20132.305s0%2089.438%2011.412%20132.305c6.281%2023.65%2024.787%2041.5%2048.284%2047.821C117.22%20448%20288%20448%20288%20448s170.78%200%20213.371-11.486c23.497-6.321%2042.003-24.171%2048.284-47.821%2011.412-42.867%2011.412-132.305%2011.412-132.305s0-89.438-11.412-132.305zm-317.51%20213.508V175.185l142.739%2081.205-142.739%2081.201z'/%3E%3C/svg%3E"); width: 1.125em; height: 1em; }
+i.fa-twitter::before, .fl-icon i.fa-twitter::before, .fa-twitter::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20512%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M459.37%20151.716c.325%204.548.325%209.097.325%2013.645%200%20138.72-105.583%20298.558-298.558%20298.558-59.452%200-114.68-17.219-161.137-47.106%208.447.974%2016.568%201.299%2025.34%201.299%2049.055%200%2094.213-16.568%20130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772%206.498.974%2012.995%201.624%2019.818%201.624%209.421%200%2018.843-1.3%2027.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969%207.797%2030.214%2012.67%2047.431%2013.319-28.264-18.843-46.781-51.005-46.781-87.391%200-19.492%205.197-37.36%2014.294-52.954%2051.655%2063.675%20129.3%20105.258%20216.365%20109.807-1.624-7.797-2.599-15.918-2.599-24.04%200-57.828%2046.782-104.934%20104.934-104.934%2030.213%200%2057.502%2012.67%2076.67%2033.137%2023.715-4.548%2046.456-13.32%2066.599-25.34-7.798%2024.366-24.366%2044.833-46.132%2057.827%2021.117-2.273%2041.584-8.122%2060.426-16.243-14.292%2020.791-32.161%2039.308-52.628%2054.253z'/%3E%3C/svg%3E"); width: 1.000em; height: 1em; }
+i.fa-tiktok::before, .fl-icon i.fa-tiktok::before, .fa-tiktok::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20448%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z'/%3E%3C/svg%3E"); width: 0.875em; height: 1em; }
+i.fa-linkedin::before, .fl-icon i.fa-linkedin::before, .fa-linkedin::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20448%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M416%2032H31.9C14.3%2032%200%2046.5%200%2064.3v383.4C0%20465.5%2014.3%20480%2031.9%20480H416c17.6%200%2032-14.5%2032-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4%20416H69V202.2h66.5V416zm-33.2-243c-21.3%200-38.5-17.3-38.5-38.5S80.9%2096%20102.2%2096c21.2%200%2038.5%2017.3%2038.5%2038.5%200%2021.3-17.2%2038.5-38.5%2038.5zm282.1%20243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6%200-39.9%2027-39.9%2054.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8%2030.6-34.5%2062.9-34.5%2067.2%200%2079.7%2044.3%2079.7%20101.9V416z'/%3E%3C/svg%3E"); width: 0.875em; height: 1em; }
+i.fa-linkedin-in::before, .fl-icon i.fa-linkedin-in::before, .fa-linkedin-in::before { --ja-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20448%20512'%3E%3C!--%20Font%20Awesome%20Free%205.15.4%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20(Icons:%20CC%20BY%204.0,%20Fonts:%20SIL%20OFL%201.1,%20Code:%20MIT%20License)%20--%3E%3Cpath%20d='M100.28%20448H7.4V148.9h92.88zM53.79%20108.1C24.09%20108.1%200%2083.5%200%2053.8a53.79%2053.79%200%200%201%20107.58%200c0%2029.7-24.1%2054.3-53.79%2054.3zM447.9%20448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29%200-55.69%2037.7-55.69%2076.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5%2042.69-48.3%2087.88-48.3%2094%200%20111.28%2061.9%20111.28%20142.3V448z'/%3E%3C/svg%3E"); width: 0.875em; height: 1em; }
+
+
+/* --- Stable scrollbar gutter. -------------------------------------------------
+   On desktop, a scrollbar that appears only once the content grows narrows the
+   viewport and reflows the whole document. Chrome attributes that to the root
+   element, and the audit's desktop preset measured 0.444 CLS from it on this
+   site AND on the untouched production copy, while no element-level shift was
+   measurable directly. Reserving the gutter keeps the layout width constant.
+   Mobile uses overlay scrollbars, so this changes nothing there. */
+html { scrollbar-gutter: stable; }
+
+
+/* --- The facade owns the play control. ----------------------------------------
+   The video module plugin re-inserts its own play icon inside the module, and
+   it sits above the facade button, so a real click lands on that icon instead
+   of the button and nothing plays. Hidden only for modules the facade has taken
+   over (they carry data-ja-src), so it keeps working if the facade is off. */
+.uabb-video__play[data-ja-src] .uabb-video__play-icon { display: none; }
+
+/* The module paints a transparent full-size ::before overlay with z-index 2,
+   which sits above the facade button and eats the click. Lift the button above it. */
+.uabb-video__play .ja-video-play { z-index: 3; }
+
+/* Two full-width row backgrounds. The page builder serves these from its
+   generated layout stylesheet at full original size (99.7 KB and 83.1 KB,
+   measured on the mobile run). Point them at our AVIF copies instead. The generated stylesheet is
+   rewritten whenever the layout is saved, so the override lives here, where it
+   survives, at the same specificity and later in the cascade. */
+.fl-node-5fb9e4b85f116 > .fl-row-content-wrap { background-image: url(/wp-content/uploads/2026/10/magician-at-melbourne-cup-1400.avif); }
+.fl-node-5fb9e506ade93 > .fl-row-content-wrap { background-image: url(/wp-content/uploads/2026/10/Magician-sydney-jackson-aces-beau-ryan-roving-blackties-magicians-1600.avif); }
+

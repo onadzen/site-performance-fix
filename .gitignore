@@ -1,0 +1,18 @@
+# Local backups and scratch
+*.bak
+*.log
+*.tmp
+
+# Tooling
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# Originals pulled down from a live site so the asset set can be regenerated.
+# Deliberately not published: this repository carries code and documentation.
+assets-in/
+images-src/
+
+# Generated image variants are reproducible and are not published.
+fix/out/
