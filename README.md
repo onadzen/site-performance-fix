@@ -339,7 +339,7 @@ Mobile, the same page and the same method on both sides of the work.
 
 | | Before | After |
 |---|---|---|
-| Page weight | 2,651 KB | 624 KiB |
+| Page weight | 2,651 KiB | 624 KiB |
 | Accessibility | 84 | 98 (measured before a colour change was reverted) |
 | Best practices | 96 | 100 |
 | Agentic browsing | 1 of 3 | 3 of 3 |
